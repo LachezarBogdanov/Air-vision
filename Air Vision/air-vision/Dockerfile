@@ -9,4 +9,6 @@ RUN npm install
 
 COPY . .
 
-CMD [ "npm", "run", "dev" ]
+RUN chmod +x generate-config.sh
+
+CMD ["sh", "-c", "./generate-config.sh && npm run dev"]
