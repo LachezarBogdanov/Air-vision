@@ -7,9 +7,15 @@ import AirportMap from './components/AirportMap/AirportMap';
 import AirlineDesk from './components/AirlineDesk/AirlineDesk';
 
 function App() {
+  const config = window.RUNTIME_CONFIG;
 
   return (
     <>
+    <div>
+      <h1>{config.APP_NAME}</h1>
+      <p>Environment: {config.APP_ENV}</p>
+      <p>Port: {config.APP_PORT}</p>
+    </div>
     <BrowserRouter>
       <Routes>
         <Route path='/' element={<Home />}></Route>
