@@ -9,6 +9,6 @@ export default defineConfig({
     host: '0.0.0.0',
     port: Number(process.env.PORT),
     strictPort: true,
-    allowedHosts: ['host.docker.internal'],
+    allowedHosts: ['host.docker.internal', 'ad2a0aa9683ea46209bcec56374bf00d-773488970.eu-central-1.elb.amazonaws.com'],
   },
 })
