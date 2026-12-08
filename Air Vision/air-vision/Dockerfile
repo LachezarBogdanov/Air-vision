@@ -11,4 +11,4 @@ COPY . .
 
 RUN chmod +x generate-config.sh
 
-CMD ["sh", "-c", "./generate-config.sh && npm run dev"]
+CMD ["sh", "-c", "./generate-config.sh && npm run preview"]
