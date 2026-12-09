@@ -12,7 +12,7 @@ const distPath = path.resolve(__dirname, '../../dist');
 app.use(routes);
 app.use(express.static(distPath));
 
-app.get('*', (req, res) => {
+app.get('/{*splat}', (req, res) => {
     res.sendFile(path.join(distPath, 'index.html'));
 });
 
