@@ -32,6 +32,8 @@ export default function PlaneMap() {
                 }
 
                 const data = await response.json();
+                console.log(data);
+                
                 setAircraft(data.aircraft || []);
             } catch (error) {
                 console.error('Error fetching aircraft:', error);
@@ -39,10 +41,6 @@ export default function PlaneMap() {
         };
 
         fetchAircraft();
-
-        const interval = setInterval(fetchAircraft, 10000);
-
-        return () => clearInterval(interval);
     }, []);
 
 
