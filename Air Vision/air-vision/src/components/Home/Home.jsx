@@ -15,7 +15,7 @@ export default function Home() {
                         <h1>
                             Your journey
                             <br />
-                            starts here.
+                            starts here!
                         </h1>
                         <p>Everything you need for a smooth airport experience.</p>
                         <form className={styles["search-bar"]} action="schedule.html">
