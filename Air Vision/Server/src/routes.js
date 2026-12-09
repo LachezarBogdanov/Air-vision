@@ -28,7 +28,7 @@ routes.get('/api/config', (req, res) => {
 routes.get('/api/airport/SOF/aircraft', async (req, res) => {
     try {
         const response = await fetch(
-            'https://opensky-network.org/api/states/all?lamin=41.5&lomin=22.0&lamax=44.0&lomax=24.5'
+            'https://opensky-network.org/api/states/all'
         );
 
         if (!response.ok) {
@@ -53,10 +53,12 @@ routes.get('/api/airport/SOF/aircraft', async (req, res) => {
                 verticalRate: state[11]
             }));
 
+        const limitedAircraft = aircraft.slice(0, 1000);
+
         res.json({
             time: data.time,
             count: aircraft.length,
-            aircraft
+            aircraft: limitedAircraft
         });
 
     } catch (error) {

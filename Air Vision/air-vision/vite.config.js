@@ -5,6 +5,14 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:4173',
+        changeOrigin: true
+      }
+    }
+  },
   preview: {
     host: '0.0.0.0',
     allowedHosts: [

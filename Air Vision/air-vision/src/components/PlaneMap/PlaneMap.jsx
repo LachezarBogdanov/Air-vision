@@ -2,6 +2,21 @@ import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import styles from './PlaneMap.module.css'
 import Aside from '../Aside/Aside';
 import { useEffect, useState } from 'react';
+import L from 'leaflet';
+
+const createPlaneIcon = (heading) => L.divIcon({
+    className: '',
+    html: `
+        <div style="
+            transform: rotate(${heading ?? 0}deg);
+            font-size: 24px;
+            color: #2563eb;
+            text-shadow: 0 0 3px white;
+        ">✈</div>
+    `,
+    iconSize: [30, 30],
+    iconAnchor: [15, 15]
+});
 
 export default function PlaneMap() {
     const sofiaAirport = [42.6967, 23.4114];
@@ -17,13 +32,17 @@ export default function PlaneMap() {
                 }
 
                 const data = await response.json();
-                setAircraft(data.aircraft);
+                setAircraft(data.aircraft || []);
             } catch (error) {
                 console.error('Error fetching aircraft:', error);
             }
         };
 
         fetchAircraft();
+
+        const interval = setInterval(fetchAircraft, 10000);
+
+        return () => clearInterval(interval);
     }, []);
 
 
@@ -52,6 +71,7 @@ export default function PlaneMap() {
                                 <Marker
                                     key={plane.icao24}
                                     position={[plane.latitude, plane.longitude]}
+                                    icon={createPlaneIcon(plane.heading)}
                                 >
                                     <Popup>
                                         <strong>{plane.callsign}</strong>
