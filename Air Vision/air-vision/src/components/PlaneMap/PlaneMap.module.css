@@ -1,0 +1,12 @@
+.app-shell {
+    min-height: 100vh;
+    display: flex
+}
+
+.main-content {
+    min-width: 0;
+    flex: 1;
+    padding: 32px clamp(22px, 3vw, 48px) 22px;
+    max-width: 1800px;
+    margin: 0 auto
+}

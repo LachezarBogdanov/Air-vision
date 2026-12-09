@@ -5,8 +5,11 @@ WORKDIR /usr/src/app
 COPY package*.json ./
 RUN npm install
 
+COPY Server/package*.json ./Server/
+RUN cd Server && npm install --omit=dev
+
 COPY . .
 
 RUN chmod +x generate-config.sh
 
-CMD ["sh", "-c", "./generate-config.sh && npm run build && npm run preview"]
+CMD ["sh", "-c", "./generate-config.sh && npm run build && node Server/src/index.js"]

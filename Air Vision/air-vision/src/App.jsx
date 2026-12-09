@@ -5,23 +5,25 @@ import Home from './components/Home/Home';
 import Schedule from './components/Schedule/Schedule';
 import AirportMap from './components/AirportMap/AirportMap';
 import AirlineDesk from './components/AirlineDesk/AirlineDesk';
+import PlaneMap from './components/PlaneMap/PlaneMap';
 
 function App() {
-  const config = window.RUNTIME_CONFIG;
+  // const config = window.RUNTIME_CONFIG;
 
   return (
     <>
-    <div>
+    {/* <div>
       <h1>{config.APP_NAME}</h1>
       <p>Environment: {config.APP_ENV}</p>
       <p>Port: {config.APP_PORT}</p>
-    </div>
+    </div> */}
     <BrowserRouter>
       <Routes>
         <Route path='/' element={<Home />}></Route>
         <Route path='/schedule' element={<Schedule />}></Route>
         <Route path='/airportMap' element={<AirportMap />}/>
         <Route path='/airlineDesk' element={<AirlineDesk />}/>
+        <Route path='/planeMap' element={<PlaneMap />}/>
       </Routes>
     </BrowserRouter>
     </>

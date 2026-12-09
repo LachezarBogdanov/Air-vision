@@ -26,6 +26,10 @@ export default function Aside() {
                                 `${styles["nav-link"]} ${isActive ? styles.active : ''}`}>
                         <span>⌖</span>Airport Map
                     </NavLink>
+                    <NavLink to={'/planeMap'} className={({isActive}) =>
+                                `${styles["nav-link"]} ${isActive ? styles.active : ''}`}>
+                        <span>♙</span>Plane Map
+                    </NavLink>
                     <NavLink to={'/airlineDesk'} className={({isActive}) =>
                                 `${styles["nav-link"]} ${isActive ? styles.active : ''}`}>
                         <span>♙</span>Airline Desk
