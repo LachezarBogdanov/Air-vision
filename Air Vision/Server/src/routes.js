@@ -4,10 +4,6 @@ import path from 'node:path';
 
 const routes = Router();
 
-routes.get('/', (req, res) => {
-    res.send('It works');
-});
-
 routes.get('/api/config', (req, res) => {
     try {
         const configDir = '/config';
