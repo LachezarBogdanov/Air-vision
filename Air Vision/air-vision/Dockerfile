@@ -10,6 +10,6 @@ RUN cd Server && npm install --omit=dev
 
 COPY . .
 
-RUN chmod +x generate-config.sh
+RUN chmod +x air-vision/generate-config.sh
 
-CMD ["sh", "-c", "./generate-config.sh && npm run build && node Server/src/index.js"]
+CMD ["sh", "-c", "cd air-vision && ./generate-config.sh && npm run build && node ../Server/src/index.js"]
