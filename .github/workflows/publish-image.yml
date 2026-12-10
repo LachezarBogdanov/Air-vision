@@ -35,7 +35,7 @@ jobs:
         run: |
           docker build \
             -f "./Air Vision/air-vision/Dockerfile" \
-            -t ghcr.io/lachezarbogdanov/air-vision-frontend:${IMAGE_TAG} \
+            -t ghcr.io/lachezarbogdanov/air-vision:${IMAGE_TAG} \
             "./Air Vision"
 
       - name: Build Backend
@@ -46,7 +46,7 @@ jobs:
             "./Air Vision"
 
       - name: Push Frontend
-        run: docker push ghcr.io/lachezarbogdanov/air-vision-frontend:${IMAGE_TAG}
+        run: docker push ghcr.io/lachezarbogdanov/air-vision:${IMAGE_TAG}
 
       - name: Push Backend
         run: docker push ghcr.io/lachezarbogdanov/air-vision-backend:${IMAGE_TAG}
@@ -65,7 +65,7 @@ jobs:
       - name: Update Frontend Deployment
         run: |
           kubectl set image deployment/air-vision-frontend \
-            frontend=ghcr.io/lachezarbogdanov/air-vision-frontend:${IMAGE_TAG} \
+            frontend=ghcr.io/lachezarbogdanov/air-vision:${IMAGE_TAG} \
             -n learning
 
       - name: Update Backend Deployment
@@ -76,7 +76,7 @@ jobs:
 
       - name: Wait for Frontend
         run: |
-          kubectl rollout status deployment/air-vision-frontend -n learning --timeout=180s
+          kubectl rollout status deployment/air-vision -n learning --timeout=180s
 
       - name: Wait for Backend
         run: |
