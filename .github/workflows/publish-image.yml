@@ -65,13 +65,13 @@ jobs:
       - name: Update Frontend Deployment
         run: |
           kubectl set image deployment/air-vision-frontend \
-            frontend=ghcr.io/lachezarbogdanov/air-vision:frontend${IMAGE_TAG} \
+            frontend=ghcr.io/lachezarbogdanov/air-vision:frontend-${IMAGE_TAG} \
             -n learning
 
       - name: Update Backend Deployment
         run: |
           kubectl set image deployment/air-vision-backend \
-            backend=ghcr.io/lachezarbogdanov/air-vision:backend${IMAGE_TAG} \
+            backend=ghcr.io/lachezarbogdanov/air-vision:backend-${IMAGE_TAG} \
             -n learning
 
       - name: Wait for Frontend
