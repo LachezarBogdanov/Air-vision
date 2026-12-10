@@ -11,6 +11,11 @@
     margin: 0 auto
 }
 
+.quickSpan {
+    text-decoration: none;
+    color: black;
+}
+
 .hero {
     border-radius: 18px;
     min-height: 280px;

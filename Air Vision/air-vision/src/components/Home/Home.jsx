@@ -1,5 +1,6 @@
 import styles from './Home.module.css'
 import Aside from '../Aside/Aside';
+import { NavLink } from 'react-router-dom';
 
 export default function Home() {
     return (
@@ -47,9 +48,9 @@ export default function Home() {
                                     <h3>Departures</h3>
                                     <p>Upcoming flights</p>
                                 </div>
-                                <a className={styles["text-link"]} href="schedule.html">
+                                <NavLink className={styles["text-link"]} to={'/schedule/departures'}>
                                     View all
-                                </a>
+                                </NavLink>
                             </div>
                             <div className={styles["mini-table"]}>
                                 <div className={`${styles["mini-row"]}, ${styles["table-label"]}`}>
@@ -91,9 +92,9 @@ export default function Home() {
                                     <h3>Arrivals</h3>
                                     <p>Flights arriving soon</p>
                                 </div>
-                                <a className={styles["text-link"]} href="schedule.html?type=arrivals">
+                                <NavLink className={styles["text-link"]} to={'/schedule/arrivals'}>
                                     View all
-                                </a>
+                                </NavLink>
                             </div>
                             <div className={styles["mini-table"]}>
                                 <div className={`${styles["mini-row"]}, ${styles["table-label"]}`}>
@@ -132,26 +133,26 @@ export default function Home() {
                     <section className={styles["quick-grid"]}>
                         <a className={styles["quick-card"]} href="map.html">
                             <span className={styles["quick-icon"]}>⌖</span>
-                            <span>
+                            <NavLink to={'/airportMap'} className={styles.quickSpan}>
                                 <b>Airport Map</b>
                                 <small>Explore terminals and gates</small>
-                            </span>
+                            </NavLink>
                             <span className={styles.arrow}>→</span>
                         </a>
                         <a className={styles["quick-card"]} href="airlines.html">
                             <span className={styles["quick-icon"]}>▤</span>
-                            <span>
+                            <NavLink to={'/airlineDesk'} className={styles.quickSpan}>
                                 <b>Airline Desk Table</b>
                                 <small>Find your check-in desk</small>
-                            </span>
+                            </NavLink>
                             <span className={styles.arrow}>→</span>
                         </a>
                         <a className={styles["quick-card"]} href="schedule.html">
                             <span className={styles["quick-icon"]}>▦</span>
-                            <span>
+                            <NavLink to={'/schedule'} className={styles.quickSpan}>
                                 <b>Flight Schedule</b>
                                 <small>View all flights</small>
-                            </span>
+                            </NavLink>
                             <span className={styles.arrow}>→</span>
                         </a>
                     </section>

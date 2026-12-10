@@ -21,6 +21,8 @@ function App() {
       <Routes>
         <Route path='/' element={<Home />}></Route>
         <Route path='/schedule' element={<Schedule />}></Route>
+        <Route path='/schedule/departures' element={<Schedule type={'departures'} />}></Route>
+        <Route path='/schedule/arrivals' element={<Schedule type={'arrivals'} />}></Route>
         <Route path='/airportMap' element={<AirportMap />}/>
         <Route path='/airlineDesk' element={<AirlineDesk />}/>
         <Route path='/planeMap' element={<PlaneMap />}/>

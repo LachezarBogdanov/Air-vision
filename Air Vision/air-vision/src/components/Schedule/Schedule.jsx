@@ -1,7 +1,302 @@
+import { useState } from 'react';
 import Aside from '../Aside/Aside';
 import styles from './Schedule.module.css'
+import ScheduleRow from './ScheduleRow/ScheduleRow';
 
-export default function Schedule() {
+const flights = {
+  // --- DEPARTURES (14 полета) ---
+  "FB451": {
+    type: "departures",
+    flightNumber: "FB451",
+    airline: "Bulgaria Air",
+    toFrom: "SOF -> LHR",
+    terminal: "T2",
+    gate: "B4",
+    time: "17:20",
+    status: "On Time"
+  },
+  "W64302": {
+    type: "departures",
+    flightNumber: "W64302",
+    airline: "Wizz Air",
+    toFrom: "SOF -> FCO",
+    terminal: "T1",
+    gate: "A7",
+    time: "17:45",
+    status: "Boarding"
+  },
+  "LH1703": {
+    type: "departures",
+    flightNumber: "LH1703",
+    airline: "Lufthansa",
+    toFrom: "SOF -> FRA",
+    terminal: "T2",
+    gate: "B9",
+    time: "18:10",
+    status: "Delayed"
+  },
+  "TK1028": {
+    type: "departures",
+    flightNumber: "TK1028",
+    airline: "Turkish Airlines",
+    toFrom: "SOF -> IST",
+    terminal: "T2",
+    gate: "B2",
+    time: "18:35",
+    status: "Scheduled"
+  },
+  "FR9941": {
+    type: "departures",
+    flightNumber: "FR9941",
+    airline: "Ryanair",
+    toFrom: "SOF -> STN",
+    terminal: "T1",
+    gate: "A3",
+    time: "19:00",
+    status: "On Time"
+  },
+  "OS794": {
+    type: "departures",
+    flightNumber: "OS794",
+    airline: "Austrian Airlines",
+    toFrom: "SOF -> VIE",
+    terminal: "T2",
+    gate: "B6",
+    time: "19:25",
+    status: "On Time"
+  },
+  "AF5085": {
+    type: "departures",
+    flightNumber: "AF5085",
+    airline: "Air France",
+    toFrom: "SOF -> CDG",
+    terminal: "T2",
+    gate: "B8",
+    time: "19:50",
+    status: "Scheduled"
+  },
+  "BA891": {
+    type: "departures",
+    flightNumber: "BA891",
+    airline: "British Airways",
+    toFrom: "SOF -> LHR",
+    terminal: "T2",
+    gate: "B5",
+    time: "20:15",
+    status: "On Time"
+  },
+  "W64389": {
+    type: "departures",
+    flightNumber: "W64389",
+    airline: "Wizz Air",
+    toFrom: "SOF -> BCN",
+    terminal: "T1",
+    gate: "A9",
+    time: "20:40",
+    status: "Delayed"
+  },
+  "FB437": {
+    type: "departures",
+    flightNumber: "FB437",
+    airline: "Bulgaria Air",
+    toFrom: "SOF -> MAD",
+    terminal: "T2",
+    gate: "B1",
+    time: "21:05",
+    status: "Scheduled"
+  },
+  "QR228": {
+    type: "departures",
+    flightNumber: "QR228",
+    airline: "Qatar Airways",
+    toFrom: "SOF -> DOH",
+    terminal: "T2",
+    gate: "B11",
+    time: "21:30",
+    status: "On Time"
+  },
+  "FR6214": {
+    type: "departures",
+    flightNumber: "FR6214",
+    airline: "Ryanair",
+    toFrom: "SOF -> CIA",
+    terminal: "T1",
+    gate: "A2",
+    time: "21:55",
+    status: "Boarding"
+  },
+  "LO632": {
+    type: "departures",
+    flightNumber: "LO632",
+    airline: "LOT Polish Airlines",
+    toFrom: "SOF -> WAW",
+    terminal: "T2",
+    gate: "B7",
+    time: "22:20",
+    status: "Scheduled"
+  },
+  "A3961": {
+    type: "departures",
+    flightNumber: "A3961",
+    airline: "Aegean Airlines",
+    toFrom: "SOF -> ATH",
+    terminal: "T2",
+    gate: "B3",
+    time: "22:45",
+    status: "On Time"
+  },
+
+  // --- ARRIVALS (14 полета) ---
+  "BA412": {
+    type: "arrivals",
+    flightNumber: "BA412",
+    airline: "British Airways",
+    toFrom: "LGW -> SOF",
+    terminal: "T2",
+    gate: "B11",
+    time: "17:15",
+    status: "Landed"
+  },
+  "W64415": {
+    type: "arrivals",
+    flightNumber: "W64415",
+    airline: "Wizz Air",
+    toFrom: "MXP -> SOF",
+    terminal: "T1",
+    gate: "A5",
+    time: "17:40",
+    status: "On Time"
+  },
+  "LH1708": {
+    type: "arrivals",
+    flightNumber: "LH1708",
+    airline: "Lufthansa",
+    toFrom: "MUC -> SOF",
+    terminal: "T2",
+    gate: "B3",
+    time: "18:05",
+    status: "Delayed"
+  },
+  "FR5821": {
+    type: "arrivals",
+    flightNumber: "FR5821",
+    airline: "Ryanair",
+    toFrom: "BGY -> SOF",
+    terminal: "T1",
+    gate: "A8",
+    time: "18:30",
+    status: "On Time"
+  },
+  "FB484": {
+    type: "arrivals",
+    flightNumber: "FB484",
+    airline: "Bulgaria Air",
+    toFrom: "AMS -> SOF",
+    terminal: "T2",
+    gate: "B7",
+    time: "18:55",
+    status: "Scheduled"
+  },
+  "TK1031": {
+    type: "arrivals",
+    flightNumber: "TK1031",
+    airline: "Turkish Airlines",
+    toFrom: "SAW -> SOF",
+    terminal: "T2",
+    gate: "B2",
+    time: "19:20",
+    status: "On Time"
+  },
+  "A3964": {
+    type: "arrivals",
+    flightNumber: "A3964",
+    airline: "Aegean Airlines",
+    toFrom: "SKG -> SOF",
+    terminal: "T2",
+    gate: "B9",
+    time: "19:45",
+    status: "Scheduled"
+  },
+  "OS797": {
+    type: "arrivals",
+    flightNumber: "OS797",
+    airline: "Austrian Airlines",
+    toFrom: "ZRH -> SOF",
+    terminal: "T2",
+    gate: "B6",
+    time: "20:10",
+    status: "Delayed"
+  },
+  "W64509": {
+    type: "arrivals",
+    flightNumber: "W64509",
+    airline: "Wizz Air",
+    toFrom: "DTM -> SOF",
+    terminal: "T1",
+    gate: "A2",
+    time: "20:35",
+    status: "On Time"
+  },
+  "AF5088": {
+    type: "arrivals",
+    flightNumber: "AF5088",
+    airline: "Air France",
+    toFrom: "LYS -> SOF",
+    terminal: "T2",
+    gate: "B10",
+    time: "21:00",
+    status: "Scheduled"
+  },
+  "FR7304": {
+    type: "arrivals",
+    flightNumber: "FR7304",
+    airline: "Ryanair",
+    toFrom: "CRL -> SOF",
+    terminal: "T1",
+    gate: "A7",
+    time: "21:25",
+    status: "On Time"
+  },
+  "LO635": {
+    type: "arrivals",
+    flightNumber: "LO635",
+    airline: "LOT Polish Airlines",
+    toFrom: "KRK -> SOF",
+    terminal: "T2",
+    gate: "B4",
+    time: "21:50",
+    status: "Scheduled"
+  },
+  "QR231": {
+    type: "arrivals",
+    flightNumber: "QR231",
+    airline: "Qatar Airways",
+    toFrom: "AUH -> SOF",
+    terminal: "T2",
+    gate: "B12",
+    time: "22:15",
+    status: "On Time"
+  },
+  "FB466": {
+    type: "arrivals",
+    flightNumber: "FB466",
+    airline: "Bulgaria Air",
+    toFrom: "FCO -> SOF",
+    terminal: "T2",
+    gate: "B1",
+    time: "22:40",
+    status: "Landed"
+  }
+};
+
+export default function Schedule({
+    type
+}) {
+    const [flightStatus, setFlightStatus] = useState(type || 'departures');
+
+    const flightByStatus = Object.values(flights).filter((flight) => flight.type === flightStatus);
+    const flightsCount = flightByStatus.length;
+    
     return (
         <>
             <div className={styles["schedule-shell"]}>
@@ -24,12 +319,17 @@ export default function Schedule() {
                     <div className={styles.toolbar}>
                         <div className={styles.tabs}>
                             <button
-                                className={`${styles.tab} ${styles.active}`}
+                                className={`${styles.tab} ${flightStatus == 'departures' ? styles.active : ''}`}
                                 data-type="departures"
+                                onClick={() => setFlightStatus('departures')}
                             >
                                 Departures
                             </button>
-                            <button className={styles.tab} data-type="arrivals">
+                            <button 
+                                className={`${styles.tab} ${flightStatus == 'arrivals' ? styles.active : ''}`}
+                                data-type="arrivals"
+                                onClick={() => setFlightStatus('arrivals')}
+                                >
                                 Arrivals
                             </button>
                         </div>
@@ -68,7 +368,7 @@ export default function Schedule() {
                         <div className={styles["table-top"]}>
                             <div>
                                 <h3 id="schedule-label">Departures</h3>
-                                <p id="flight-count">10 flights listed</p>
+                                <p id="flight-count">{flightsCount} flights listed</p>
                             </div>
                             <span className={styles["live-dot"]}>● Sample data</span>
                         </div>
@@ -88,215 +388,18 @@ export default function Schedule() {
                                 </thead>
 
                                 <tbody>
-                                    <tr data-type="departures" data-airline="Lufthansa" data-status="Boarding">
-                                        <td><b>LH203</b></td>
-                                        <td>
-                                            <span className={styles["airline-name"]}>
-                                                <span className={`${styles["airline-logo"]} ${styles.lufthansa}`}>✈</span>
-                                                Lufthansa
-                                            </span>
-                                        </td>
-                                        <td>Frankfurt (FRA)</td>
-                                        <td>1</td>
-                                        <td>A8</td>
-                                        <td>10:15</td>
-                                        <td><span className={`${styles.status} ${styles.boarding}`}>Boarding</span></td>
-                                    </tr>
-
-                                    <tr data-type="departures" data-airline="SAS" data-status="On time">
-                                        <td><b>SK451</b></td>
-                                        <td>
-                                            <span className={styles["airline-name"]}>
-                                                <span className={`${styles["airline-logo"]} ${styles.sas}`}>SAS</span>
-                                                SAS
-                                            </span>
-                                        </td>
-                                        <td>Stockholm (ARN)</td>
-                                        <td>1</td>
-                                        <td>B12</td>
-                                        <td>10:40</td>
-                                        <td><span className={`${styles.status} ${styles["on-time"]}`}>On time</span></td>
-                                    </tr>
-
-                                    <tr data-type="departures" data-airline="Wizz Air" data-status="On time">
-                                        <td><b>W6 3172</b></td>
-                                        <td>
-                                            <span className={styles["airline-name"]}>
-                                                <span className={`${styles["airline-logo"]} ${styles.wizz}`}>W!</span>
-                                                Wizz Air
-                                            </span>
-                                        </td>
-                                        <td>Budapest (BUD)</td>
-                                        <td>2</td>
-                                        <td>C3</td>
-                                        <td>11:20</td>
-                                        <td><span className={`${styles.status} ${styles["on-time"]}`}>On time</span></td>
-                                    </tr>
-
-                                    <tr data-type="departures" data-airline="Ryanair" data-status="Delayed">
-                                        <td><b>FR2106</b></td>
-                                        <td>
-                                            <span className={styles["airline-name"]}>
-                                                <span className={`${styles["airline-logo"]} ${styles.ryanair}`}>R</span>
-                                                Ryanair
-                                            </span>
-                                        </td>
-                                        <td>Dublin (DUB)</td>
-                                        <td>2</td>
-                                        <td>D7</td>
-                                        <td>12:05</td>
-                                        <td><span className={`${styles.status} ${styles.delayed}`}>Delayed</span></td>
-                                    </tr>
-
-                                    <tr data-type="departures" data-airline="British Airways" data-status="On time">
-                                        <td><b>BA884</b></td>
-                                        <td>
-                                            <span className={styles["airline-name"]}>
-                                                <span className={`${styles["airline-logo"]} ${styles.ba}`}>➤</span>
-                                                British Airways
-                                            </span>
-                                        </td>
-                                        <td>London (LHR)</td>
-                                        <td>1</td>
-                                        <td>A14</td>
-                                        <td>12:50</td>
-                                        <td><span className={`${styles.status} ${styles["on-time"]}`}>On time</span></td>
-                                    </tr>
-
-                                    <tr data-type="departures" data-airline="Turkish Airlines" data-status="On time">
-                                        <td><b>TK1028</b></td>
-                                        <td>
-                                            <span className={styles["airline-name"]}>
-                                                <span className={`${styles["airline-logo"]} ${styles.turkish}`}>●</span>
-                                                Turkish Airlines
-                                            </span>
-                                        </td>
-                                        <td>Istanbul (IST)</td>
-                                        <td>2</td>
-                                        <td>C6</td>
-                                        <td>14:30</td>
-                                        <td><span className={`${styles.status} ${styles["on-time"]}`}>On time</span></td>
-                                    </tr>
-
-                                    <tr data-type="departures" data-airline="Air France" data-status="On time">
-                                        <td><b>AF1285</b></td>
-                                        <td>
-                                            <span className={styles["airline-name"]}>
-                                                <span className={`${styles["airline-logo"]} ${styles.af}`}>╱</span>
-                                                Air France
-                                            </span>
-                                        </td>
-                                        <td>Paris (CDG)</td>
-                                        <td>1</td>
-                                        <td>A10</td>
-                                        <td>15:10</td>
-                                        <td><span className={`${styles.status} ${styles["on-time"]}`}>On time</span></td>
-                                    </tr>
-
-                                    <tr data-type="departures" data-airline="Lufthansa" data-status="On time">
-                                        <td><b>LH722</b></td>
-                                        <td>
-                                            <span className={styles["airline-name"]}>
-                                                <span className={`${styles["airline-logo"]} ${styles.lufthansa}`}>✈</span>
-                                                Lufthansa
-                                            </span>
-                                        </td>
-                                        <td>Munich (MUC)</td>
-                                        <td>2</td>
-                                        <td>D8</td>
-                                        <td>16:45</td>
-                                        <td><span className={`${styles.status} ${styles["on-time"]}`}>On time</span></td>
-                                    </tr>
-
-                                    <tr data-type="departures" data-airline="Iberia" data-status="On time">
-                                        <td><b>IB3167</b></td>
-                                        <td>
-                                            <span className={styles["airline-name"]}>
-                                                <span className={`${styles["airline-logo"]} ${styles.iberia}`}>I</span>
-                                                Iberia
-                                            </span>
-                                        </td>
-                                        <td>Madrid (MAD)</td>
-                                        <td>1</td>
-                                        <td>A12</td>
-                                        <td>17:30</td>
-                                        <td><span className={`${styles.status} ${styles["on-time"]}`}>On time</span></td>
-                                    </tr>
-
-                                    <tr data-type="departures" data-airline="United Airlines" data-status="On time">
-                                        <td><b>UA958</b></td>
-                                        <td>
-                                            <span className={styles["airline-name"]}>
-                                                <span className={`${styles["airline-logo"]} ${styles.united}`}>U</span>
-                                                United Airlines
-                                            </span>
-                                        </td>
-                                        <td>New York (EWR)</td>
-                                        <td>2</td>
-                                        <td>C4</td>
-                                        <td>19:20</td>
-                                        <td><span className={`${styles.status} ${styles["on-time"]}`}>On time</span></td>
-                                    </tr>
-
-                                    <tr data-type="arrivals" data-airline="Lufthansa" data-status="Arrived">
-                                        <td><b>LH202</b></td>
-                                        <td>
-                                            <span className={styles["airline-name"]}>
-                                                <span className={`${styles["airline-logo"]} ${styles.lufthansa}`}>✈</span>
-                                                Lufthansa
-                                            </span>
-                                        </td>
-                                        <td>Munich (MUC)</td>
-                                        <td>1</td>
-                                        <td>A3</td>
-                                        <td>09:50</td>
-                                        <td><span className={`${styles.status} ${styles.arrived}`}>Arrived</span></td>
-                                    </tr>
-
-                                    <tr data-type="arrivals" data-airline="SAS" data-status="On time">
-                                        <td><b>SK450</b></td>
-                                        <td>
-                                            <span className={styles["airline-name"]}>
-                                                <span className={`${styles["airline-logo"]} ${styles.sas}`}>SAS</span>
-                                                SAS
-                                            </span>
-                                        </td>
-                                        <td>Copenhagen (CPH)</td>
-                                        <td>1</td>
-                                        <td>B6</td>
-                                        <td>10:35</td>
-                                        <td><span className={`${styles.status} ${styles["on-time"]}`}>On time</span></td>
-                                    </tr>
-
-                                    <tr data-type="arrivals" data-airline="Wizz Air" data-status="On time">
-                                        <td><b>W6 3171</b></td>
-                                        <td>
-                                            <span className={styles["airline-name"]}>
-                                                <span className={`${styles["airline-logo"]} ${styles.wizz}`}>W!</span>
-                                                Wizz Air
-                                            </span>
-                                        </td>
-                                        <td>Warsaw (WAW)</td>
-                                        <td>2</td>
-                                        <td>C2</td>
-                                        <td>11:15</td>
-                                        <td><span className={`${styles.status} ${styles["on-time"]}`}>On time</span></td>
-                                    </tr>
-
-                                    <tr data-type="arrivals" data-airline="Ryanair" data-status="On time">
-                                        <td><b>FR2105</b></td>
-                                        <td>
-                                            <span className={styles["airline-name"]}>
-                                                <span className={`${styles["airline-logo"]} ${styles.ryanair}`}>R</span>
-                                                Ryanair
-                                            </span>
-                                        </td>
-                                        <td>Dublin (DUB)</td>
-                                        <td>2</td>
-                                        <td>D5</td>
-                                        <td>12:00</td>
-                                        <td><span className={`${styles.status} ${styles["on-time"]}`}>On time</span></td>
-                                    </tr>
+                                    {flightByStatus.map((flight) => (
+                                        <ScheduleRow 
+                                            key={flight.flightNumber}
+                                            flightNumber={flight.flightNumber}
+                                            airline={flight.airline}
+                                            gate={flight.gate}
+                                            status={flight.status}
+                                            terminal={flight.terminal}
+                                            time={flight.time}
+                                            toFrom={flight.toFrom}
+                                         />
+                                    ))}
                                 </tbody>
                             </table>
                         </div>
