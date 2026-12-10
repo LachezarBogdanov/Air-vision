@@ -42,14 +42,14 @@ jobs:
         run: |
           docker build \
             -f "./Air Vision/Server/Dockerfile" \
-            -t ghcr.io/lachezarbogdanov/air-vision-backend:${IMAGE_TAG} \
+            -t ghcr.io/lachezarbogdanov/air-vision:${IMAGE_TAG} \
             "./Air Vision"
 
       - name: Push Frontend
         run: docker push ghcr.io/lachezarbogdanov/air-vision:${IMAGE_TAG}
 
       - name: Push Backend
-        run: docker push ghcr.io/lachezarbogdanov/air-vision-backend:${IMAGE_TAG}
+        run: docker push ghcr.io/lachezarbogdanov/air-vision:${IMAGE_TAG}
 
       - name: Setup kubectl
         uses: azure/setup-kubectl@v4
@@ -71,7 +71,7 @@ jobs:
       - name: Update Backend Deployment
         run: |
           kubectl set image deployment/air-vision-backend \
-            backend=ghcr.io/lachezarbogdanov/air-vision-backend:${IMAGE_TAG} \
+            backend=ghcr.io/lachezarbogdanov/air-vision:${IMAGE_TAG} \
             -n learning
 
       - name: Wait for Frontend
