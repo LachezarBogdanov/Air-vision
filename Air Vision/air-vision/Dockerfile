@@ -1,15 +1,17 @@
-FROM node:22-alpine
+FROM node:22-alpine AS build
 
-WORKDIR /usr/src/app
+WORKDIR /app
 
 COPY air-vision/package*.json ./
 RUN npm install
 
-COPY Server/package*.json ./Server/
-RUN cd Server && npm install --omit=dev
+COPY air-vision/ ./
+RUN chmod +x generate-config.sh
+RUN ./generate-config.sh && npm run build
 
-COPY . .
+FROM nginx:alpine
 
-RUN chmod +x air-vision/generate-config.sh
+COPY --from=build /app/dist /usr/share/nginx/html
+COPY air-vision/nginx.conf /etc/nginx/conf.d/default.conf
 
-CMD ["sh", "-c", "cd air-vision && ./generate-config.sh && npm run build && node ../Server/src/index.js"]
+EXPOSE 80
