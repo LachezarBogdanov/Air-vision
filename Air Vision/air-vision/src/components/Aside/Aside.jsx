@@ -34,6 +34,10 @@ export default function Aside() {
                                 `${styles["nav-link"]} ${isActive ? styles.active : ''}`}>
                         <span>♙</span>Airline Desk
                     </NavLink>
+                    <NavLink to={'/airportAssist'} className={({isActive}) =>
+                                `${styles["nav-link"]} ${isActive ? styles.active : ''}`}>
+                        <span>♙</span>Airport Assistant
+                    </NavLink>
                 </nav>
                 <div className={styles["sidebar-weather"]}>
                     <div className={styles.sun}>☀</div>

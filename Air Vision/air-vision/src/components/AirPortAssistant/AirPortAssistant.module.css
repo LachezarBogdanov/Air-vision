@@ -1,0 +1,376 @@
+
+.airport-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: #f4f8ff;
+}
+
+.airport-assistant {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+    box-sizing: border-box;
+    background: #f4f8ff;
+    font-family: Arial, sans-serif;
+    color: #17345b;
+}
+
+/* HERO SECTION */
+
+.airport-hero {
+    min-height: 340px;
+    border-radius: 22px;
+    overflow: hidden;
+    background-image:
+        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center 45%;
+    box-shadow: 0 12px 35px rgba(20, 67, 120, 0.16);
+}
+
+.hero-overlay {
+    min-height: 340px;
+    padding: 45px;
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 35, 75, 0.92) 0%,
+        rgba(9, 65, 125, 0.72) 55%,
+        rgba(10, 70, 130, 0.18) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 550px;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 8px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 30px;
+    color: white;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.hero-content h1 {
+    color: white;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.08;
+    margin: 22px 0 15px;
+    letter-spacing: -1.5px;
+}
+
+.hero-content p {
+    color: #e0edff;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 430px;
+}
+
+.hero-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 25px;
+    color: white;
+    font-size: 12px;
+}
+
+.hero-plane {
+    position: absolute;
+    right: 8%;
+    bottom: 12%;
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 100px;
+    transform: rotate(-15deg);
+}
+
+/* CONTENT */
+
+.airport-content {
+    max-width: 1050px;
+    margin: 42px auto 0;
+}
+
+.airport-title {
+    margin-bottom: 25px;
+}
+
+.section-label {
+    color: #2879d8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.airport-title h2 {
+    color: #17345b;
+    font-size: 29px;
+    margin: 10px 0;
+}
+
+.airport-title p {
+    color: #7b8fa9;
+    font-size: 14px;
+}
+
+/* CARDS */
+
+.airport-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.airport-card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 1px solid #e3edfa;
+    border-radius: 18px;
+    padding: 28px;
+    min-height: 245px;
+    box-shadow: 0 7px 25px rgba(30, 90, 150, 0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.airport-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(30, 90, 150, 0.12);
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #eaf3ff;
+    color: #1769d2;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.airport-card h3 {
+    color: #17345b;
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.airport-card p {
+    color: #8293a9;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 22px;
+}
+
+.airport-card input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #dce8f7;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    margin-bottom: 13px;
+    background: #f8fbff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.airport-card input:focus {
+    border-color: #2879d8;
+    box-shadow: 0 0 0 3px rgba(40, 121, 216, 0.1);
+}
+
+.airport-card button {
+    width: 100%;
+    padding: 14px 17px;
+    border: none;
+    border-radius: 10px;
+    background: #1769d2;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.airport-card button:hover {
+    background: #1054ad;
+    transform: translateY(-2px);
+}
+
+.airport-card button span {
+    margin-left: 8px;
+}
+
+.card-spacer {
+    flex: 1;
+    min-height: 5px;
+}
+
+/* FOOTER */
+
+.airport-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 35px;
+    padding: 20px 0;
+    border-top: 1px solid #e1eaf5;
+    color: #8a9bb0;
+    font-size: 12px;
+}
+
+
+/* DEPARTURES */
+
+.departures-section {
+    margin-top: 35px;
+    padding: 28px;
+    background: white;
+    border: 1px solid #e3edfa;
+    border-radius: 18px;
+    box-shadow: 0 7px 25px rgba(30, 90, 150, 0.06);
+    animation: showDepartures 0.3s ease;
+}
+
+@keyframes showDepartures {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.departures-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.departures-heading h2 {
+    margin: 10px 0 0;
+    color: #17345b;
+    font-size: 25px;
+}
+
+.close-departures {
+    border: none;
+    background: #edf4fc;
+    color: #53708f;
+    width: 35px;
+    height: 35px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.departures-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.no-flights {
+    color: #8293a9;
+    padding: 15px 0;
+}
+
+@media (max-width: 600px) {
+    .guide-flight-card {
+        padding: 18px;
+    }
+
+    .guide-flight-card h2 {
+        font-size: 21px;
+    }
+
+    .guide-step {
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .step-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 19px;
+    }
+
+    .guide-progress-info {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .departures-section {
+        padding: 18px;
+    }
+
+    .flight-row {
+        padding: 14px 10px;
+    }
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .airport-options {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-plane {
+        right: 5%;
+        font-size: 65px;
+    }
+}
+
+@media (max-width: 600px) {
+    .airport-assistant {
+        padding: 15px;
+    }
+
+    .hero-overlay {
+        padding: 28px 22px;
+    }
+
+    .airport-hero,
+    .hero-overlay {
+        min-height: 320px;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-plane {
+        display: none;
+    }
+
+    .airport-content {
+        margin-top: 30px;
+    }
+
+    .airport-title h2 {
+        font-size: 24px;
+    }
+
+    .airport-footer {
+        flex-direction: column;
+    }
+}

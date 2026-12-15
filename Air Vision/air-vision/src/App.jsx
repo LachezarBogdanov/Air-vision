@@ -6,6 +6,7 @@ import Schedule from './components/Schedule/Schedule';
 import AirportMap from './components/AirportMap/AirportMap';
 import AirlineDesk from './components/AirlineDesk/AirlineDesk';
 import PlaneMap from './components/PlaneMap/PlaneMap';
+import AirPortAssistant from './components/AirPortAssistant/AirPortAssistant';
 
 function App() {
   // const config = window.RUNTIME_CONFIG;
@@ -26,6 +27,7 @@ function App() {
         <Route path='/airportMap' element={<AirportMap />}/>
         <Route path='/airlineDesk' element={<AirlineDesk />}/>
         <Route path='/planeMap' element={<PlaneMap />}/>
+        <Route path='/airportAssist' element={<AirPortAssistant />}/>
       </Routes>
     </BrowserRouter>
     </>

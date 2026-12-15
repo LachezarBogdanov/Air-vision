@@ -1,0 +1,271 @@
+.guide-section {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 20px 0;
+    animation: showDepartures 0.3s ease;
+}
+
+.guide-back {
+    border: none;
+    background: transparent;
+    color: #2879d8;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 30px;
+}
+
+.guide-header {
+    margin-bottom: 28px;
+}
+
+.guide-header h1 {
+    color: #17345b;
+    font-size: clamp(30px, 4vw, 42px);
+    margin: 12px 0;
+}
+
+.guide-header p {
+    color: #8293a9;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.guide-flight-card {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px;
+    border-radius: 17px;
+    background: linear-gradient(120deg, #0d376e, #1769d2);
+    color: white;
+    box-shadow: 0 10px 28px rgba(20, 67, 120, 0.18);
+}
+
+.guide-flight-card span {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    opacity: 0.75;
+}
+
+.guide-flight-card h2 {
+    margin: 8px 0;
+    font-size: 26px;
+}
+
+.guide-flight-card p {
+    margin: 0;
+    color: #dceaff;
+    font-size: 13px;
+}
+
+.guide-flight-time {
+    text-align: right;
+}
+
+.guide-progress {
+    margin: 30px 0;
+    padding: 22px;
+    background: white;
+    border: 1px solid #e3edfa;
+    border-radius: 15px;
+}
+
+.guide-progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 13px;
+    color: #17345b;
+    font-size: 14px;
+}
+
+.guide-progress-info span {
+    color: #8293a9;
+    font-size: 13px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #eaf1fa;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: #1769d2;
+    transition: width 0.3s ease;
+}
+
+.guide-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.guide-step {
+    display: flex;
+    gap: 20px;
+    padding: 23px;
+    background: white;
+    border: 1px solid #e3edfa;
+    border-radius: 16px;
+    opacity: 0.65;
+    transition: 0.2s;
+}
+
+.guide-step.step-current {
+    opacity: 1;
+    border-color: #2879d8;
+    box-shadow: 0 8px 25px rgba(30, 90, 150, 0.09);
+}
+
+.guide-step.step-completed {
+    opacity: 1;
+    border-color: #ccebdc;
+    background: #f8fdf9;
+}
+
+.step-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #eaf3ff;
+    color: #1769d2;
+    font-size: 23px;
+}
+
+.step-completed .step-icon {
+    background: #dff5e9;
+    color: #15965b;
+    font-weight: bold;
+}
+
+.step-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.step-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.step-heading > span:first-child {
+    color: #8293a9;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+}
+
+.step-status,
+.step-status-current {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.7px;
+}
+
+.step-status {
+    color: #15965b;
+}
+
+.step-status-current {
+    color: #2879d8;
+}
+
+.step-content h3 {
+    color: #17345b;
+    margin: 9px 0;
+    font-size: 19px;
+}
+
+.step-content > p {
+    color: #8293a9;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.step-instructions {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #e6eef8;
+}
+
+.step-instructions > strong {
+    color: #17345b;
+    font-size: 13px;
+}
+
+.step-instructions ul {
+    padding-left: 20px;
+    margin: 13px 0 20px;
+}
+
+.step-instructions li {
+    color: #71859e;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 6px;
+}
+
+.step-instructions button,
+.guide-finished button {
+    padding: 13px 19px;
+    border: none;
+    border-radius: 10px;
+    background: #1769d2;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.step-instructions button:hover,
+.guide-finished button:hover {
+    background: #1054ad;
+}
+
+.guide-finished {
+    margin-top: 25px;
+    padding: 35px 20px;
+    text-align: center;
+    background: #f0faf4;
+    border: 1px solid #ccebdc;
+    border-radius: 17px;
+}
+
+.finished-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #dff5e9;
+    color: #15965b;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.guide-finished h2 {
+    color: #17345b;
+    margin: 10px 0;
+}
+
+.guide-finished p {
+    color: #71859e;
+    font-size: 14px;
+    margin-bottom: 22px;
+}

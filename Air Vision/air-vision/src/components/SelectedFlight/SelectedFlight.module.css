@@ -1,0 +1,32 @@
+.selected-flight {
+    margin-top: 22px;
+    padding: 22px;
+    background: #f0f6ff;
+    border-radius: 13px;
+    border: 1px solid #dceaff;
+}
+
+.selected-flight h3 {
+    color: #17345b;
+    margin: 12px 0;
+}
+
+.selected-flight p {
+    color: #71859e;
+    font-size: 14px;
+}
+
+.selected-flight button {
+    margin-top: 12px;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #1769d2;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.selected-flight button:hover {
+    background: #1054ad;
+}
