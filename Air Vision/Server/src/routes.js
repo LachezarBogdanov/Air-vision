@@ -27,7 +27,6 @@ routes.get('/api/config', (req, res) => {
 
 routes.get('/api/airport/SOF/aircraft', async (req, res) => {
     try {
-        // Координати на летище София, радиус 25 морски мили
         const response = await fetch(
             'https://api.adsb.lol/v2/point/42.6967/23.4114/25'
         );
