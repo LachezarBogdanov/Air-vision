@@ -42,7 +42,7 @@ export default function PlaneMap() {
 
         fetchAircraft();
 
-        const interval = set(fetchAircraft, 10000);
+        const interval = setInterval(fetchAircraft, 10000);
 
         return () => clearInterval(interval);
     }, []);
