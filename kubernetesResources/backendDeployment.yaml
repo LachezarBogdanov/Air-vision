@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: ghcr.io/lachezarbogdanov/air-vision-backend:latest
+          image: ghcr.io/lachezarbogdanov/air-vision-backend:__IMAGE_TAG__
           imagePullPolicy: Always
           envFrom:
             - configMapRef:

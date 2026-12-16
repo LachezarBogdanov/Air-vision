@@ -31,6 +31,11 @@ jobs:
       - name: Generate Image Tag
         run: echo "IMAGE_TAG=$(date '+%Y%m%d-%H%M%S-%3N')" >> $GITHUB_ENV
 
+      - name: Update Kubernetes image tags
+        run: |
+          sed -i "s/__IMAGE_TAG__/${IMAGE_TAG}/g" ./kubernetesResources/backendDeployment.yaml
+          sed -i "s/__IMAGE_TAG__/${IMAGE_TAG}/g" ./kubernetesResources/imageDeployment.yaml
+
       - name: Build Frontend
         run: |
           docker build \
@@ -62,22 +67,27 @@ jobs:
           printf '%s' "$KUBE_CONFIG" > "$HOME/.kube/config"
           chmod 600 "$HOME/.kube/config"
 
-      - name: Update Frontend Deployment
-        run: |
-          kubectl set image deployment/air-vision-frontend \
-            frontend=ghcr.io/lachezarbogdanov/air-vision:frontend-${IMAGE_TAG} \
-            -n learning
+      - name: Apply ConfigMap
+        run: kubectl apply -f ./kubernetesResources/air-vision-configmap.yaml
 
-      - name: Update Backend Deployment
+      - name: Apply Backend Deployment
+        run: kubectl apply -f ./kubernetesResources/backendDeployment.yaml
+
+      - name: Apply Frontend Deployment
+        run: kubectl apply -f ./kubernetesResources/imageDeployment.yaml
+
+      - name: Apply Services
         run: |
-          kubectl set image deployment/air-vision-backend \
-            backend=ghcr.io/lachezarbogdanov/air-vision:backend-${IMAGE_TAG} \
-            -n learning
+          kubectl apply -f ./kubernetesResources/backendService.yaml
+          kubectl apply -f ./kubernetesResources/airVisionService.yaml
+
+      - name: Apply HPAs
+        run: |
+          kubectl apply -f ./kubernetesResources/backendHPA.yaml
+          kubectl apply -f ./kubernetesResources/air-vision-hpa.yaml
 
       - name: Wait for Frontend
-        run: |
-          kubectl rollout status deployment/air-vision -n learning --timeout=180s
+        run: kubectl rollout status deployment/air-vision-frontend -n learning --timeout=180s
 
       - name: Wait for Backend
-        run: |
-          kubectl rollout status deployment/air-vision-backend -n learning --timeout=180s
+        run: kubectl rollout status deployment/air-vision-backend -n learning --timeout=180s

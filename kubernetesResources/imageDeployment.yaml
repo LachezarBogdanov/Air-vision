@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: ghcr.io/lachezarbogdanov/air-vision-frontend:latest
+          image: ghcr.io/lachezarbogdanov/air-vision-frontend:__IMAGE_TAG__
           imagePullPolicy: Always
           ports:
             - containerPort: 80
