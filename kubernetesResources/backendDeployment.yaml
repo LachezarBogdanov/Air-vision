@@ -1,0 +1,37 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: air-vision-backend
+  namespace: learning
+  annotations:
+    reloader.stakater.com/auto: "true"
+spec:
+  selector:
+    matchLabels:
+      app: air-vision-backend
+  template:
+    metadata:
+      labels:
+        app: air-vision-backend
+    spec:
+      containers:
+        - name: backend
+          image: ghcr.io/lachezarbogdanov/air-vision-backend:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: air-vision-config
+          volumeMounts:
+            - name: config-volume
+              mountPath: /config
+          ports:
+            - containerPort: 4173
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+      volumes:
+        - name: config-volume
+          configMap:
+            name: air-vision-config
