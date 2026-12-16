@@ -37,7 +37,7 @@ jobs:
           sed -i "s/__IMAGE_TAG__/${IMAGE_TAG}/g" ./kubernetesResources/imageDeployment.yaml
 
       - name: Build Frontend
-        uses: ../actions/docker-build
+        uses: ./actions/docker-build
         with:
           dockerfile: ./Air Vision/air-vision/Dockerfile
           context: ./Air Vision
