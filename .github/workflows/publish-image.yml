@@ -37,18 +37,20 @@ jobs:
           sed -i "s/__IMAGE_TAG__/${IMAGE_TAG}/g" ./kubernetesResources/imageDeployment.yaml
 
       - name: Build Frontend
-        run: |
-          docker build \
-            -f "./Air Vision/air-vision/Dockerfile" \
-            -t ghcr.io/lachezarbogdanov/air-vision:frontend-${IMAGE_TAG} \
-            "./Air Vision"
+        uses: ./.github/actions/docker-build
+        with:
+          dockerfile: ./Air Vision/air-vision/Dockerfile
+          context: ./Air Vision
+          image: ghcr.io/lachezarbogdanov/air-vision
+          tag: frontend-${IMAGE_TAG}
 
       - name: Build Backend
-        run: |
-          docker build \
-            -f "./Air Vision/Server/Dockerfile" \
-            -t ghcr.io/lachezarbogdanov/air-vision:backend-${IMAGE_TAG} \
-            "./Air Vision"
+        uses: ./.github/actions/docker-build
+        with:
+          dockerfile: ./Air Vision/Server/Dockerfile
+          context: ./Air Vision
+          image: ghcr.io/lachezarbogdanov/air-vision
+          tag: backend-${IMAGE_TAG}
 
       - name: Push Frontend
         run: docker push ghcr.io/lachezarbogdanov/air-vision:frontend-${IMAGE_TAG}

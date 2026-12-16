@@ -1,0 +1,30 @@
+name: Docker Build
+description: Reusable action for building Docker images
+
+inputs:
+  dockerfile:
+    description: Path to Dockerfile
+    required: true
+
+  context:
+    description: Docker build context
+    required: true
+
+  image:
+    description: Docker image name
+    required: true
+
+  tag:
+    description: Docker image tag
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Build Docker image
+      shell: bash
+      run: |
+        docker build \
+          -f "${{ inputs.dockerfile }}" \
+          -t "${{ inputs.image }}:${{ inputs.tag }}" \
+          "${{ inputs.context }}"
